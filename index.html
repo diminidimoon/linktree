@@ -14,9 +14,17 @@
 </head>
 <body>
 
-<div class="sky" aria-hidden="true"></div>
-<div class="stars-near" aria-hidden="true"></div>
-<div class="shooting-star" aria-hidden="true"></div>
+<!-- night sky: each layer is drawn once and only slid / faded, so phones don't flicker -->
+<div class="sky" aria-hidden="true">
+  <div class="aurora"></div>
+  <div class="aurora aurora-alt"></div>
+  <div class="stars stars-far"></div>
+  <div class="stars stars-far2"></div>
+  <div class="stars stars-near"></div>
+  <div class="stars stars-near2"></div>
+  <div class="mist"></div>
+  <div class="shooting-star"></div>
+</div>
 
 <div class="container">
   <div class="title-row">
