@@ -11,7 +11,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Cormorant+Garamond:wght@600;700&display=swap">
   <link rel="stylesheet" href="index.css">
-</head>
+  <script>
+    // Mark phones and tablets so index.css can stop all animation.
+    // In-app browsers (Instagram, Facebook, TikTok...) don't always report
+    // being touch devices correctly, so several signals are checked.
+    (function () {
+      var ua = navigator.userAgent || '';
+      var isMobile =
+        (navigator.userAgentData && navigator.userAgentData.mobile) ||
+        /Android|iPhone|iPad|iPod|Mobi|Instagram|FBAN|FBAV|Samsung/i.test(ua) ||
+        (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua)) || // iPad in desktop mode
+        window.matchMedia('(pointer: coarse)').matches;
+      if (isMobile) document.documentElement.classList.add('still');
+    })();
+  </script></head>
 <body>
 
 <!-- night sky: each layer is drawn once and only slid / faded, so phones don't flicker -->
@@ -22,7 +35,6 @@
   <div class="stars stars-far2"></div>
   <div class="stars stars-near"></div>
   <div class="stars stars-near2"></div>
-  <div class="mist"></div>
   <div class="shooting-star"></div>
 </div>
 
